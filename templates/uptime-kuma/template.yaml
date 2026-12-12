@@ -1,0 +1,21 @@
+slug: uptime-kuma
+name: Uptime Kuma
+author: ponlv
+description: Theo dõi website, API, cổng TCP và DNS; báo ngay khi dịch vụ ngừng qua email, Telegram, Slack, Discord và nhiều kênh khác.
+category: Giám sát
+services:
+  uptime-kuma:
+    # Bản slim: không kèm MariaDB và Chromium, dùng SQLite, nhẹ hơn nhiều.
+    image: louislam/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa
+    port: 3001
+    volumes:
+      - name: data
+        path: /app/data
+        size_gb: 2
+    resources:
+      memory_mb: 512
+      cpu_millis: 500
+    variables:
+      TZ:
+        description: Múi giờ dùng trong giao diện và thông báo
+        default: Asia/Ho_Chi_Minh
